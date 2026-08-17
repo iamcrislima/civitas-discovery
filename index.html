@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Civitas · One-page · Time de UX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0058db; --blue-d:#003f9e; --blue-l:#e8f0fd;
+  --coral:#FF6B4A; --coral-l:#fff0ec;
+  --ink:#0e1424; --ink-2:#3d4560; --ink-3:#6b7391;
+  --line:#e4e7ef; --bg:#fff; --bg-2:#f7f8fc; --bg-3:#eff2f9;
+  --ok:#1d9e75; --ok-l:#e6f6f0; --warn:#b8860b; --warn-l:#fdf6e3; --dang:#d64545; --dang-l:#fdedec;
+  --max:1120px;
+  --dsp:'Plus Jakarta Sans',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+.brand{font-family:var(--dsp);font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--blue)}
+.nav-links{display:flex;gap:15px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-size:13px;font-weight:500;color:var(--ink-3);text-decoration:none;transition:color .15s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg-2)}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.eyebrow.coral{color:var(--coral)}
+h1{font-family:var(--dsp);font-size:clamp(38px,6vw,66px);font-weight:800;line-height:1.03;letter-spacing:-.03em}
+h2{font-family:var(--dsp);font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+h3{font-family:var(--dsp);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--ink-2);margin-top:18px}
+.chap{margin-bottom:10px}
+
+.hero{padding:66px 0 62px;border-bottom:1px solid var(--line)}
+.tagline{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin-bottom:24px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--coral)}
+h1 em{font-style:normal;color:var(--blue)}
+.team{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;align-items:center}
+.team-k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+.person{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;font-size:13px;font-weight:500}
+.av{width:24px;height:24px;border-radius:50%;color:#fff;font-family:var(--dsp);font-size:10px;font-weight:700;display:grid;place-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:40px}
+.kpi{background:var(--bg);padding:22px 20px}
+.kpi-v{font-family:var(--dsp);font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi-l{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.4}
+
+.callout{background:var(--ink);color:#fff;border-radius:18px;padding:40px}
+.callout .eyebrow{color:#7aa8f0}
+.callout h2{color:#fff}
+.callout p{color:#c3c9dc;margin-top:16px;font-size:16px}
+.callout em{color:#fff;font-style:normal;font-weight:600}
+
+/* flex em vez de grid: a última linha estica e nunca sobra célula vazia */
+.grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+.grid>.card{flex:1 1 300px}
+.grid.g2>.card{flex:1 1 44%}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px}
+section.alt .card{background:#fff}
+.card h3{margin-bottom:10px}
+.card p{font-size:14px;color:var(--ink-2)}
+.card p+p{margin-top:10px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:5px;margin-bottom:12px}
+.p-erro{background:var(--dang-l);color:var(--dang)}
+.p-sai{background:var(--warn-l);color:var(--warn)}
+.p-falta{background:var(--blue-l);color:var(--blue-d)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:11px;color:var(--ink-3);background:var(--bg-3);border-radius:5px;padding:3px 8px}
+
+.pilar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;margin-top:18px;display:grid;grid-template-columns:64px 1fr;gap:22px}
+.pilar-n{font-family:var(--dsp);font-size:34px;font-weight:800;color:var(--blue-l);line-height:.9;letter-spacing:-.03em}
+.pilar h3{font-size:21px;margin-bottom:6px}
+.pilar .res{font-size:15px;color:var(--ink-2);margin-bottom:16px}
+.pilar ul{list-style:none;display:grid;gap:9px}
+.pilar li{font-size:14px;color:var(--ink-2);padding-left:18px;position:relative}
+.pilar li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+
+.tbl{width:100%;border-collapse:collapse;margin-top:30px;font-size:14px;display:block;overflow-x:auto}
+.tbl th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:0 14px 12px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+.tbl td{padding:14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+.tbl td:first-child{color:var(--ink);font-family:var(--dsp);font-weight:700}
+
+.def{border-left:3px solid var(--blue);padding-left:22px;margin-top:24px;font-family:var(--dsp);font-size:clamp(19px,2.3vw,25px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.sub{margin-top:46px}
+.sub .eyebrow{margin-bottom:10px}
+.sub h3{font-family:var(--dsp);font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.dp{display:grid;gap:9px;margin:14px 0 13px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dp>div{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline}
+.dp b{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.dp .de span{font-size:13.5px;color:var(--ink-3)}
+.dp .para span{font-size:13.5px;color:var(--ink);font-weight:600}
+
+.leg{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.mgrp{margin-top:34px}
+.mgrp-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mgrp-n{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.mgrp-c{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.mgrp-r{font-size:13.5px;color:var(--ink-3);margin-top:11px}
+.ms{display:grid;gap:8px;margin-top:15px}
+.m{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 18px}
+.m-n{font-family:var(--dsp);font-weight:800;font-size:13px;color:var(--blue);line-height:1.55}
+.m-b strong{font-family:var(--dsp);font-size:14.5px;font-weight:700;display:block;margin-bottom:3px}
+.m-b p{font-size:13.5px;color:var(--ink-2)}
+.st{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:5px;white-space:nowrap;margin-top:2px}
+.st-dev{background:var(--blue-l);color:var(--blue-d)}
+.st-todo{background:var(--bg-3);color:var(--ink-3)}
+.st-fut{background:var(--warn-l);color:var(--warn)}
+.leg .st{margin-top:0}
+
+.spot{background:linear-gradient(180deg,var(--coral-l),#fff);border:1px solid #fbd9ce;border-radius:16px;padding:36px}
+.spot .eyebrow{color:#c2410c}
+.spot h2{font-size:26px;margin-bottom:6px}
+.spot p{font-size:15px;color:var(--ink-2);margin-top:14px}
+
+.dec{display:grid;gap:10px;margin-top:26px}
+.d{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 18px}
+.d-i{flex:0 0 18px;font-family:var(--dsp);font-weight:800;font-size:15px;line-height:1.45;color:var(--coral)}
+.d-b strong{font-family:var(--dsp);font-size:15px;display:block;margin-bottom:3px}
+.d-b p{font-size:13.5px;color:var(--ink-2)}
+.who{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-top:7px;display:block}
+.d-i.num{flex:0 0 26px;color:var(--blue)}
+.pilar p.res:last-child{margin-bottom:0}
+.exig{display:block;margin-top:11px;padding-left:12px;border-left:2px solid var(--coral)}
+.exig b{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:3px}
+.exig span{font-size:13px;color:var(--ink-2);display:block}
+
+.qbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:30px}
+.qrow{display:grid;grid-template-columns:42px 1fr;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}
+.qn{font-family:var(--dsp);font-weight:800;font-size:13px;color:var(--blue);padding:18px 0 18px 20px}
+.qc{padding:18px 20px 18px 4px}
+.qc strong{font-family:var(--dsp);font-size:15px;font-weight:700;display:block;color:var(--ink)}
+.qc span{font-size:13px;color:var(--ink-3);display:block;margin-top:5px}
+.amostra{background:var(--blue-l);border:1px solid #cfe0fb;border-radius:14px;padding:22px;margin-top:30px}
+.amostra h3{font-size:16px;margin-bottom:7px}
+.amostra p{font-size:14px;color:var(--ink-2)}
+
+.syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
+.syn-c{background:#fff;padding:24px 20px}
+.syn.wide{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.syn-k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:9px}
+.syn-c h3{font-size:16px;margin-bottom:8px}
+.syn-c p{font-size:13px;color:var(--ink-2)}
+.closer{margin-top:30px;font-family:var(--dsp);font-size:19px;font-weight:600;line-height:1.5;letter-spacing:-.01em}
+
+.note{font-size:12.5px;color:var(--ink-3);margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+footer{padding:52px 0;background:var(--ink);color:#8f97b0}
+footer strong{font-family:var(--dsp);color:#fff;font-size:15px;display:block;margin-bottom:7px}
+footer p{font-size:13px}
+
+.editbar{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--ink);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.editbar span{font-size:13px;color:#c3c9dc;margin-right:auto}
+.editbar button{font-family:var(--body);font-size:13px;font-weight:600;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:#fff;color:var(--ink)}
+.editbar button.g{background:var(--ok);color:#fff}
+body.editing{padding-bottom:70px}
+body.editing [data-e]{outline:1px dashed rgba(0,88,219,.35);outline-offset:3px;border-radius:3px}
+body.editing [data-e]:focus{outline:2px solid var(--blue);background:#fff}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 20px;border-radius:9px;font-size:13px;font-weight:600;z-index:120}
+
+@media(max-width:720px){
+  section{padding:60px 0}
+  .nav-links{gap:14px}
+  .callout,.spot{padding:26px}
+  .grid.g2>.card{flex:1 1 100%}
+  .pilar{grid-template-columns:1fr;gap:12px;padding:24px}
+  .m{grid-template-columns:38px 1fr;gap:10px}
+  .m .st{grid-column:2;justify-self:start;margin-top:8px}
+  .dp>div{grid-template-columns:1fr;gap:2px}
+  .qrow{grid-template-columns:1fr}
+  .qn{padding:16px 20px 0}
+  .qc{padding:6px 20px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">Civitas <span>· 1Doc</span></div>
+    <div class="nav-links">
+      <a href="#projeto">Projeto</a>
+      <a href="#oportunidade">Oportunidade</a>
+      <a href="#visao">Visão</a>
+      <a href="#teses">Teses</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#marcos">Marcos</a>
+      <a href="#referencia">Régua</a>
+      <a href="#principios">Princípios</a>
+      <a href="#personas">Para quem</a>
+      <a href="#fontes">Dados</a>
+      <a href="#riscos">Riscos</a>
+      <a href="#descobrir">Descobrir</a>
+      <a href="#entrevistas">Entrevistas</a>
+      <a href="#ajustes">Protótipo</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<script id="fallback-content" type="application/json">{"hero":{"tagline":"Civitas · 1Doc · discovery em andamento","title":"Da consulta<br>à <em>relação<\/em>.","lead":"Civitas é a aposta da 1Doc para 2026: deixar de ser o lugar onde o documento tramita e passar a ser a camada de relação entre a prefeitura e o cidadão. A prefeitura passa a conhecer quem atende, priorizar com evidência e agir antes de ser cobrada. O cidadão passa a ser reconhecido, ouvido e atendido. É o maior salto de escopo que este produto já propôs.","teamLabel":"Time envolvido","team":["Inácio","Amanda Aragão","Karina Soares","Cris Lima"],"kpis":[{"value":"3","label":"pilares — identidade, situação e voz"},{"value":"26","label":"marcos mapeados, nenhum entregue"},{"value":"4","label":"personas com necessidades distintas"},{"value":"10","label":"entrevistas de cliente planejadas"},{"value":"2026","label":"ano-alvo da estratégia com o cidadão"}]},"projeto":{"eyebrow":"O projeto","title":"O que é o Civitas","definicao":"Civitas é a plataforma que dá à prefeitura um retrato completo e vivo de cada munícipe — e ao cidadão um canal real de voz e serviço.","lead":"Antes de discutir pilares, riscos e roteiro de entrevista, o documento precisa dizer o que está sendo construído. Esta seção existe para que qualquer pessoa — de dentro ou de fora do time — entenda o projeto sem contexto prévio, e entenda também o tamanho dele.","mudaEyebrow":"O que muda","mudaTitle":"Três mudanças, um só produto","muda":[{"quem":"Para a prefeitura","de":"Sistemas desconectados e cadastro em que ninguém confia","para":"Conhecer quem atende, priorizar com evidência e agir antes de ser cobrada","text":"O servidor deixa de reconstruir a vida do cidadão abrindo quatro sistemas e perguntando ao colega. Passa a ter um retrato com procedência e data — e a decidir a partir dele."},{"quem":"Para o cidadão","de":"Fila, telefone e a obrigação de descobrir sozinho a que tem direito","para":"Ser reconhecido, ouvido e atendido — com controle sobre os próprios dados","text":"O serviço passa a ir atrás do cidadão quando o evento de vida acontece. E a voz dele tem endereço, prazo e resposta: ele vê o que a prefeitura fez com o que ele pediu."},{"quem":"Para a 1Doc","de":"Ferramenta de tramitação de documento","para":"A camada de relação entre governo e sociedade","text":"É o que sustenta a estratégia de 2026. Sem Civitas, a 1Doc segue vendendo eficiência de processo interno; com Civitas, vende a relação da prefeitura com a cidade — que é o que o gabinete compra e ninguém copia."}],"ambicao":{"title":"A ambição","text":"Ser o produto que uma prefeitura não consegue mais desligar, e a referência de relacionamento entre governo e cidadão no país. Não é um painel a mais dentro do contrato: é o lugar onde a relação entre a prefeitura e quem ela atende passa a acontecer. A régua deste projeto é essa — e ela é declarada de propósito, para que nenhuma decisão de escopo seja tomada como se isto fosse um relatório novo."},"porqueEyebrow":"Por que é grande","porqueTitle":"O tamanho do que está em jogo","porque":[{"k":"Escopo","title":"Quatro frentes que só funcionam juntas","text":"Identidade, dados, integrações e participação. Cada uma daria um projeto próprio; separadas, nenhuma entrega a promessa."},{"k":"Público","title":"Todo munícipe, não só o servidor","text":"O produto passa a ser usado por quem nunca escolheu usá-lo. É a mudança mais difícil de operar — e a que muda o patamar do produto."},{"k":"Risco","title":"Dado sensível de cidadão em escala","text":"O que protege o projeto é procedência, finalidade declarada e auditoria de acesso. Promessa de cuidado não protege ninguém."},{"k":"Diferencial","title":"O cidadão logado","text":"Nenhum sistema de retaguarda tem o cidadão do outro lado. A 1Doc tem, todos os dias. É o único ativo desta disputa que não se compra."}]},"callout":{"eyebrow":"O reframe","title":"O ERP tem o dado. Nós temos o cidadão.","paragraphs":["Se Civitas for agregação de dados, competimos no terreno do ERP municipal — com a fonte dele, sob a régua dele. Perdemos por definição: o dado transacional é dele.","Existe um ativo que nenhum sistema de retaguarda tem: <em>o cidadão logado<\/em>. A 1Doc é o único ponto onde o munícipe entra, se identifica e interage. É por isso que a camada de relação é inimitável — e por isso a voz do cidadão é pilar, não enfeite.","A consequência estratégica é direta: não vendemos substituição de ERP. Vendemos o que ele nunca devolveu. <em>Seu sistema guarda seus dados e não te dá serviço de volta — nós transformamos aquilo em relação com o cidadão.<\/em>"]},"oportunidade":{"eyebrow":"A oportunidade","title":"Por que a aposta vale","lead":"A oportunidade não está no dado — dado o cliente já tem, espalhado. Está na relação, que hoje ninguém constrói porque ninguém tem o cidadão do outro lado. Três fatos sustentam a aposta.","cards":[{"title":"O sistema de retaguarda tem o dado, não a relação","text":"Tributo, imóvel, folha, arrecadação: o dado transacional do município está lá e continuará lá. Só que ninguém entra nele, ninguém se identifica nele, ninguém volta nele. É um sistema de registro, não de relacionamento — e nunca foi desenhado para ser."},{"title":"O portal do cidadão dele é back-office disfarçado","text":"Formulário, número de protocolo e um layout mais novo. Continua exigindo que o cidadão saiba o que pedir, onde pedir e o que anexar. Não reconhece quem chegou, não antecipa nada, não devolve resposta — logo, não cria vínculo."},{"title":"A 1Doc é o ponto onde o cidadão se identifica","text":"O munícipe entra, se autentica e interage. É daí que vem dado fresco, é daí que vem voz, e é isso que transforma cadastro em relação. Esse ativo não se compra e não se replica por integração."}],"note":"O posicionamento é explícito e não muda: não vendemos substituição de ERP. Vendemos o que ele nunca devolveu. O cliente paga por um sistema que guarda os dados dele e não lhe dá serviço de volta — Civitas transforma aquilo em relação com o cidadão."},"visao":{"eyebrow":"A visão · onde queremos chegar","title":"Projetar o destino, não a dor de hoje","lead":"Discovery que parte da dor de hoje entrega a dor de hoje digitalizada. Esta seção fixa o destino, para que cada decisão de escopo seja medida contra ele. A provocação que abriu a frente: desapegar da realidade atual e desenhar onde queremos chegar. Duplicação de cadastro, mesclagem e qualidade de base são problemas reais — e são tratados no projeto de Contatos. Aqui a pergunta é outra: com a base resolvida, que produto a prefeitura não consegue mais viver sem?","cards":[{"title":"Governo que age antes","text":"Hoje o cidadão precisa descobrir a que tem direito e ir buscar. A inversão: o evento de vida dispara o serviço. Nasceu uma criança — vaga em creche, vacinação. Completou 60 — carteira do idoso, isenções. Houve um óbito — suspende cobrança, ativa pensão. Isso é o que distingue governo digital de formulário digitalizado."},{"title":"A cidade com voz e prioridade","text":"Um buraco na avenida vira uma solicitação pública; outros moradores apoiam; a demanda sobe na fila de zeladoria com status visível até a conclusão. A prefeitura passa a priorizar com evidência em vez de pressão, e o cidadão vê o que aconteceu com a voz dele."},{"title":"A fonte de verdade do munícipe","text":"Quando o servidor precisa saber algo sobre um cidadão, o primeiro lugar em que ele olha passa a ser aqui — com procedência e data em cada informação, não um amontoado sem dono."},{"title":"A prefeitura que se conhece","text":"Não só quantos cidadãos existem, mas quantos a prefeitura efetivamente alcança, quem está de fora e onde. Cobertura é métrica de inclusão, e é o número que mais incomoda um gestor — no bom sentido."}],"note":"Fronteira de escopo: Contatos resolve identidade e qualidade de base; Civitas constrói em cima disso. A ligação que permanece não é de escopo, é de sobrevivência — e está no pilar de dado vivo."},"teses":{"eyebrow":"As teses do projeto","title":"Cinco apostas que orientam toda decisão","lead":"Estas não são funcionalidades: são as apostas que decidem o que entra e o que sai do produto. Toda discussão de escopo daqui para frente se resolve contra elas — e derrubar uma delas muda a forma do projeto, não o cronograma.","itens":[{"n":"01","nome":"Governo que age antes de ser cobrado","texto":"Hoje o cidadão precisa descobrir a que tem direito e ir buscar. A inversão: o evento de vida dispara o serviço. Nasceu uma criança — creche e vacinação. Completou 60 anos — carteira do idoso e isenções. Houve um óbito — suspende cobrança, ativa pensão. É o que separa governo digital de formulário digitalizado, e é o padrão dos serviços públicos digitais mais reconhecidos do mundo."},{"n":"02","nome":"A voz com consequência","texto":"Canal de escuta é comum; o que é raro é o ciclo fechado. Uma demanda apoiada por milhares de moradores que sobe na fila, ganha data e volta com resposta oficial. Sem o fechamento, o canal destrói mais confiança do que a ausência dele: o cidadão que foi ouvido e não teve resposta não volta, e conta para os outros."},{"n":"03","nome":"Confiança é o produto","texto":"Um dossiê de cidadãos só é aceitável se o cidadão puder ver quem olhou seus dados. Transparência de acesso deixa de ser conformidade e vira o argumento de venda — nenhum concorrente oferece isso, e nenhum consegue oferecer sem ter o cidadão do outro lado."},{"n":"04","nome":"Dado vivo, não retrato","texto":"A pergunta que decide o projeto: como um cadastro de 2017 chega correto a 2026? A resposta que sustentamos — e que a investigação com ERPs precisa confirmar — é que transação força atualização. Base alimentada só no momento do registro apodrece. Se apenas carregarmos dados, repetimos o problema com dois anos de atraso."},{"n":"05","nome":"Cobertura é a métrica que ninguém quer olhar","texto":"Não interessa quantos cidadãos estão cadastrados, mas quantos a prefeitura alcança do total que existe — e quem está de fora. É o número que mais incomoda um gestor, e o que mais aproxima o produto de política pública: cobertura é métrica de inclusão, não de volume."}],"note":"A tese 4 é a única que ainda é hipótese de trabalho: que a transação seja o mecanismo de frescor é o que precisamos confirmar em campo, e é a primeira pergunta da investigação técnica. As outras quatro são posição — não estão em consulta."},"pilares":{"eyebrow":"Os três pilares","title":"Identidade · Situação · Voz","lead":"Os pilares não são três módulos a priorizar em separado: são três condições da mesma promessa. Sem identidade confiável a situação é ficção; sem situação a voz é desabafo; sem voz não há relação — e é a voz que mantém a identidade e a situação vivas.","itens":[{"n":"01","nome":"Identidade confiável","resumo":"Saber, com certeza, quem é a pessoa e qual a relação dela com o município.","bullets":["Uma pessoa, um cadastro — herdado do projeto de Contatos","Relação com o município explícita: cidadão, servidor, contribuinte, representante","Vínculos familiares e patrimoniais com procedência declarada — o que é oficial e o que foi informado pelo cidadão","Pessoa e empresa tratadas como naturezas distintas, não como variação de um cadastro"]},{"n":"02","nome":"Situação do cidadão","resumo":"O que a prefeitura sabe sobre a vida dessa pessoa na cidade — com dono e data em cada dado.","bullets":["Ficha viva: protocolos, serviços, imóveis, veículos, empresas, endereços","Eventos de vida como gatilho: nascimento, maioridade, terceira idade, óbito","Segmentos operacionais: por bairro, faixa etária, situação fiscal, perfil de uso","Cobertura da base contra a população estimada — quem a prefeitura não alcança","Procedência obrigatória: de onde veio, quando foi atualizado, quem garante"]},{"n":"03","nome":"Voz do cidadão","resumo":"O canal que nenhum sistema de retaguarda consegue copiar, porque exige o cidadão do outro lado.","bullets":["Solicitação pública com apoio de outros moradores, sob curadoria","Agrupamento de demandas repetidas — dez mil relatos do mesmo buraco viram uma demanda","Status público do começo ao fim: recebido, triado, programado, concluído","Temas em consulta à cidade, restritos ao que a prefeitura pode entregar","Painel do que a cidade está falando: principais queixas por período e por região"]}]},"marcos":{"eyebrow":"Marcos","title":"Vinte e seis marcos, do primeiro número confiável à cidade com voz","lead":"Sem marcos, visão é discurso. Esta é a tradução do que foi descrito acima em entregas nomeadas: o que já está em desenvolvimento, o que vem depois e o que depende de terceiros. É também o mapa que permite discutir sequência sem rediscutir a ambição.","legenda":[{"k":"dev","label":"Em desenvolvimento"},{"k":"todo","label":"A fazer"},{"k":"fut","label":"Fase futura"}],"grupos":[{"nome":"Fundação de confiança","resumo":"Sem isto, nada acima tem sustentação: número que não fecha e dado sem dono derrubam o produto na primeira apresentação.","itens":[{"id":"M1","title":"Fonte única de números e cobertura da base","text":"Todos os totais derivados de uma origem só, e cobertura calculada contra a população estimada.","status":"dev"},{"id":"M2","title":"Procedência em todo dado","text":"Origem, data de atualização e estado de integração visíveis em cada indicador e em cada bloco da ficha.","status":"dev"},{"id":"M3","title":"Consulta com finalidade e auditoria de acesso","text":"Motivo declarado ao abrir uma ficha, registro de toda consulta e painel de auditoria.","status":"dev"},{"id":"M4","title":"Catálogo de fontes de dados","text":"O que é nosso, o que é do ERP, o que é externo e o que ainda falta investigar — visível no produto.","status":"todo"}]},{"nome":"Pilar 1 · Identidade confiável","resumo":"Quem é a pessoa e qual a relação dela com o município — com nível de confiança declarado.","itens":[{"id":"M5","title":"Identidade única do munícipe","text":"Herdada do projeto de Contatos: uma pessoa, um cadastro.","status":"todo"},{"id":"M6","title":"Relação com o município","text":"Cidadão, servidor, contribuinte e representante como papéis explícitos, acumuláveis na mesma pessoa.","status":"todo"},{"id":"M7","title":"Vínculos familiares e patrimoniais com nível de confiança","text":"Auto-declarado, confirmado por documento ou fonte oficial. Declarado nunca é apresentado como fato.","status":"todo"},{"id":"M8","title":"Pessoa, empresa e filiais como naturezas distintas","text":"Modelos próprios, não variações de um mesmo cadastro.","status":"todo"}]},{"nome":"Pilar 2 · Situação do cidadão","resumo":"O que a prefeitura sabe sobre a vida da pessoa na cidade, e o que ela faz com isso.","itens":[{"id":"M9","title":"Ficha ampliada","text":"Pessoas relacionadas, veículos, imóveis, empresas e endereços de estabelecimentos em um só lugar.","status":"todo"},{"id":"M10","title":"Consultas demográficas, familiares e patrimoniais","text":"Cada consulta com origem declarada e estado de integração visível.","status":"todo"},{"id":"M11","title":"Eventos de vida como gatilho de serviço","text":"Nascimento, maioridade, terceira idade e óbito disparando serviço. Óbito nunca inativa sozinho.","status":"todo"},{"id":"M12","title":"Segmentos salvos e reutilizáveis","text":"O recorte deixa de ser trabalho manual repetido a cada demanda.","status":"todo"},{"id":"M13","title":"Campanhas segmentadas","text":"Mostrando quantos serão alcançados e quantos não têm contato válido — o alcance real, não o pretendido.","status":"todo"},{"id":"M14","title":"Integração com o ERP municipal","text":"Situação fiscal e cadastro imobiliário trazidos com dono e data explícitos.","status":"fut"},{"id":"M15","title":"Fontes externas","text":"Registro civil, trânsito e sistemas setoriais — dependem de convênio e de viabilidade a investigar.","status":"fut"}]},{"nome":"Pilar 3 · Voz do cidadão","resumo":"A parte inimitável: exige o cidadão do outro lado, e hoje não existe nada dela.","itens":[{"id":"M16","title":"Solicitação pública com apoio de moradores","text":"O pedido deixa de ser protocolo privado e passa a ter apoio visível da vizinhança.","status":"todo"},{"id":"M17","title":"Curadoria com prazo e motivo de recusa","text":"Nada entra ou sai da fila pública sem prazo definido e justificativa registrada.","status":"todo"},{"id":"M18","title":"Agrupamento de demandas repetidas","text":"Reusando o motor de similaridade de Contatos: mil relatos do mesmo buraco viram uma demanda.","status":"todo"},{"id":"M19","title":"Status público do começo ao fim","text":"Recebido, triado, programado, concluído — com resposta oficial na conclusão.","status":"todo"},{"id":"M20","title":"Painel do que a cidade está falando","text":"Principais temas por período e por região, para priorização com evidência.","status":"todo"},{"id":"M21","title":"Consulta à cidade","text":"Temas em votação, restritos ao que a prefeitura pode de fato entregar.","status":"fut"},{"id":"M22","title":"Mapa e demanda por região","text":"Onde a cidade pede, com que intensidade, cruzando demanda e cobertura.","status":"todo"}]},{"nome":"Plataforma e confiança","resumo":"O que decide se o produto é adotado, defensável e comprovável — e sem o que não há história para contar.","itens":[{"id":"M23","title":"Canal assistido","text":"O atendente operando em nome do cidadão, com registro de que o atendimento foi assistido.","status":"todo"},{"id":"M24","title":"Acessibilidade e inclusão como requisito","text":"Tratadas na definição de cada entrega, não como ajuste final.","status":"todo"},{"id":"M25","title":"Painel do cidadão: quem acessou meus dados","text":"A auditoria de acesso devolvida ao próprio titular. Conformidade que vira diferencial de confiança.","status":"todo"},{"id":"M26","title":"Métricas de resultado","text":"Linha de base antes, impacto medido depois. Sem isso não há história para contar nem prêmio a disputar.","status":"todo"}]}],"note":"Nada aqui está entregue. O agrupamento é sugestão de UX para tornar a sequência legível — a priorização, o sequenciamento definitivo e qualquer compromisso de prazo são de produto. Marcos de fase futura dependem de integração com terceiros e por isso não têm data."},"referencia":{"eyebrow":"A régua","title":"O que faz deste um projeto de referência","lead":"Projeto público entra na conversa internacional por cinco critérios, e nenhum deles é quantidade de funcionalidade entregue. Eles importam agora porque quase nada disso se recupera depois: medição de linha de base, equidade e transparência ou entram no desenho, ou ficam de fora para sempre.","itens":[{"k":"A","title":"Resultado medido, não features entregues","text":"O que conta é tempo de atendimento economizado, deslocamento evitado, serviço resolvido sem presença e demanda concluída. Funcionalidade entregue é insumo, não resultado.","exig":"Medir a linha de base antes de implantar. Sem o “antes”, não existe história depois — e essa é a falha mais comum em projeto público: o impacto acontece e ninguém consegue provar."},{"k":"B","title":"Equidade como requisito","text":"Quem mais depende de serviço público tem menos acesso digital. Um produto que só funciona para quem tem celular e e-mail amplia desigualdade — e essa crítica vem em público, não em reunião.","exig":"Canal assistido e acessibilidade no desenho de cada entrega, não como ajuste final. Quem não consegue usar sozinho precisa ser atendido pelo mesmo produto, com registro de que foi assistido."},{"k":"C","title":"Transparência","text":"Métricas públicas, dados abertos onde couber, e o log de acesso visível ao próprio cidadão. Transparência aqui não é relatório institucional: é o cidadão conseguindo verificar o que foi feito com o dado dele.","exig":""},{"k":"D","title":"Replicabilidade","text":"Outra prefeitura consegue adotar sem projeto sob medida. É o que transforma um caso bonito em política pública — e, comercialmente, é o que separa produto de consultoria.","exig":""},{"k":"E","title":"O cidadão no centro da prova","text":"O indicador que vale não é adoção pelo servidor, é resolução para o munícipe. Uso interno alto com a fila igual do lado de fora significa que nada mudou.","exig":""}],"note":"Nenhum desses critérios é decorativo, e cada um tem marco correspondente: M26 para métricas de resultado com linha de base, M23 e M24 para canal assistido e acessibilidade, M25 para o log de acesso visível ao cidadão. Replicabilidade é consequência de M4 — catálogo de fontes explícito é o que permite implantar em outro município sem redescobrir tudo."},"principios":{"eyebrow":"Princípios de produto","title":"Sete regras que evitam rediscussão","lead":"Cada regra abaixo já está decidida. Elas existem para que a mesma discussão não volte a cada ciclo: quem quiser mudar uma delas precisa derrubar a tese que a sustenta, não reabrir o caso.","itens":[{"regra":"Desenhar para o atendente, vender para o gabinete, provar valor com o secretário.","porque":"Desenhar para o gabinete produz painel bonito que ninguém abre duas vezes. Uso diário vem do balcão, e uso diário é o que sustenta renovação."},{"regra":"Todo número leva a uma ação.","porque":"Indicador que não decide nada é relatório — e relatório sai no primeiro corte de orçamento."},{"regra":"Todo dado tem dono e data.","porque":"Sem procedência, o dado é passivo: assumimos responsabilidade por informação que não controlamos."},{"regra":"Nada de dado auto-declarado apresentado como fato.","porque":"Vínculo informado pelo cidadão é exibido como informado. Decisão sobre benefício exige fonte oficial."},{"regra":"Nenhuma decisão irreversível é automática.","porque":"Óbito, inativação de cadastro e agrupamento de demandas pedem confirmação humana, com registro de quem confirmou."},{"regra":"Proteção vale em todos os caminhos.","porque":"Trava que cobre um fluxo e não o outro é desvio: finalidade declarada e auditoria valem para tela, busca, exportação, relatório e integração."},{"regra":"Não prometer o que a prefeitura não pode entregar.","porque":"Expectativa é dívida. A curadoria define o que entra em votação, e o escopo público se limita ao que é executável."}]},"personas":{"eyebrow":"Para quem","title":"Quatro usuários, um só produto","lead":"Produto para todo mundo não é produto para ninguém: a pergunta “para quem estamos construindo” tem quatro respostas, e ele falha se tratar as quatro com o mesmo peso. A regra que adotamos: desenhar para o atendente, vender para o gabinete, provar valor com o secretário.","head":["Quem","O que precisa","Frequência","Papel na compra"],"rows":[["Atendente de balcão","O dossiê da pessoa em segundos, durante o atendimento","Diária, alto volume","Nenhum — mas é quem faz o produto pegar"],["Gestor de secretaria","Segmentos e prioridade de demanda para alocar equipe","Semanal","Influencia: é dele a dor operacional"],["Gabinete / prefeito","O panorama da cidade e a narrativa de gestão","Eventual","Decide ou aprova"],["Cidadão","Ser atendido, ser ouvido e controlar seus dados","Anual a esporádica","Nenhum — mas é a fonte do dado vivo"]],"regra":{"title":"A regra de desenho","text":"Desenhar para o atendente, vender para o gabinete, provar valor com o secretário. Desenhar para o gabinete produz um painel bonito que ninguém abre duas vezes; desenhar para o atendente produz uso diário — e uso diário é o que sustenta renovação de contrato. Quando as três necessidades entrarem em conflito, é esta ordem que decide."},"note":"O cidadão é a única persona que não participa da compra e sustenta o produto: é dele que vem o dado fresco e a voz. Tratá-lo como usuário secundário quebra os outros três — sem ele, o dossiê envelhece e a voz não existe."},"fontes":{"eyebrow":"De onde vem o dado","title":"O que é nosso, o que é do ERP, o que é de fora","lead":"Esta tabela decide o que o produto pode prometer. Cada dado do dossiê precisa de dono declarado: sem isso, assumimos responsabilidade por informação que não controlamos — e um dossiê sem procedência é passivo, não ativo.","head":["Dado","Origem","Situação"],"rows":[["Identificação e contato","1Doc — cadastro e portal","Sob nosso controle"],["Protocolos, documentos e serviços","1Doc","Sob nosso controle"],["Situação fiscal, arrecadação, inadimplência","ERP municipal","Depende de integração"],["Imóveis e cadastro imobiliário","ERP municipal / cadastro técnico","Depende de integração"],["Veículos","Órgão de trânsito","A investigar"],["Nascimento, óbito, casamento","Registro civil","A investigar — é o gatilho dos eventos de vida"],["População e perfil da cidade","IBGE","Público, agregado por setor censitário — denominador, nunca carga de pessoas"],["Saúde e educação","Sistemas setoriais","A investigar — categoria sensível"]],"note":"Correção importante sobre o IBGE, porque ela já apareceu como mal-entendido: o instituto fornece agregados por setor censitário, não pessoas. Não existe “carregar dois milhões de habitantes” — o dado do IBGE jamais entra como carga de cadastro. O uso correto é um só, e é valioso: denominador. Quantos a prefeitura alcança de quantos existem, e com qual viés de faixa etária e de região."},"vivo":{"eyebrow":"O risco que decide o projeto","title":"Base que não se atualiza morre em dois anos","paragraphs":["A pergunta mais incisiva levantada até aqui: como um cadastro feito em 2017 chega a 2026 com dado correto? A hipótese de trabalho é que <em>transação força atualização<\/em> — quem paga um tributo corrige o endereço, quem pede um alvará confirma o telefone. Cadastro alimentado apenas no momento do registro apodrece.","Se Civitas só carregar dados e exibir, repetimos o problema com dois anos de atraso: uma base nova hoje, igualmente defasada depois. O produto precisa de um motor de frescor — cada interação como oportunidade de confirmar informação, e o próprio cidadão mantendo seus dados pelo portal.","É aqui que Contatos deixa de ser dependência a resolver e passa a ser infraestrutura permanente: <em>o portal do cidadão é o motor de frescor do Civitas<\/em>. Cada login, cada solicitação e cada confirmação de dado no portal é uma atualização que não depende de mutirão de cadastro — e é o único mecanismo de frescor que não exige convênio com terceiro. Por isso o portal não é canal acessório: é a condição de sobrevivência da base."]},"riscos":{"eyebrow":"Riscos","title":"O que pode matar o projeto","lead":"Nenhum dos riscos abaixo é técnico — são de confiança, de expectativa e de conformidade. E qualquer um deles derruba o produto sozinho, por mais bem construído que ele esteja.","cards":[{"title":"Consulta indevida","text":"Um dossiê completo de cidadãos é um dos produtos de dado mais sensíveis que existem. Servidor consultando quem quiser, sem motivo, é matéria de jornal.","mit":"Acesso com finalidade declarada, auditoria de toda consulta, e o registro visível ao próprio cidadão: “veja quem acessou seus dados”. Isso deixa de ser conformidade e vira diferencial de confiança."},{"title":"Dado envelhecido","text":"Sem mecanismo de atualização contínua, a base se descola da realidade e o produto perde autoridade justamente onde prometia ter.","mit":"Confirmação de dado em cada interação, autoatendimento do cidadão no portal, e indicador de frescor por informação."},{"title":"Voz sem resposta","text":"Solicitação pública sem retorno destrói mais confiança do que não ter canal nenhum. E há risco de mobilização organizada e de uso político, especialmente em ano eleitoral.","mit":"Curadoria com prazo, agrupamento de demandas repetidas, status público até a conclusão, e escopo restrito ao que a prefeitura pode de fato entregar."},{"title":"Exclusão de quem mais precisa","text":"Quem depende mais de serviço público tem menos acesso digital. Um produto que só funciona para quem tem celular e e-mail amplia desigualdade — e recebe essa crítica publicamente.","mit":"Canal assistido, com o atendente operando em nome do cidadão e registro de que foi assistido. Acessibilidade tratada como requisito, não como ajuste final."},{"title":"Ser lido como relatório","text":"Se a primeira impressão for um painel de indicadores, o produto entra na categoria “bom de ver, dispensável de usar” — e sai no primeiro corte de orçamento.","mit":"Cada número precisa levar a uma ação. Cobertura, segmento e demanda existem para decidir algo, não para ilustrar."},{"title":"Dívida de expectativa","text":"Abrir consulta pública sobre o que a prefeitura não pode executar cria frustração organizada — e a plataforma leva a culpa.","mit":"Curadoria define o que entra em votação. Transparência sobre o que é decidível e o que não é."},{"title":"Ano eleitoral","text":"Canal público de voz muda de natureza em período de campanha: apoio a demanda vira instrumento, ranking de bairro vira pauta, e a plataforma entra na disputa sem ter escolhido entrar.","mit":"Regra definida antes, não durante. O que acontece com solicitação pública, apoio e painel de demanda em período eleitoral precisa estar escrito e acordado com o cliente na implantação — inclusive a hipótese de suspender exibição pública sem suspender o atendimento."},{"title":"Escândalo de consulta indevida","text":"É o cenário que mata o produto. Um único caso público — servidor consultando ex-cônjuge, adversário político ou vizinho — encerra o contrato e contamina a venda em todo o resto do mercado. Não é risco de multa, é risco de existência.","mit":"A defesa é estrutural, não comportamental: finalidade declarada em cada consulta, auditoria completa de acesso e log visível ao cidadão. Confiar na boa conduta do servidor não é controle — é ausência de controle."},{"title":"Dependência de integração","text":"Os dados mais desejados pelo cliente — situação fiscal, cadastro imobiliário, registro civil — vivem em sistemas de terceiros, e vários desses terceiros são concorrentes. Se o produto só entrega valor depois da integração, ele nasce refém de quem não tem interesse em cooperar.","mit":"Valor próprio antes da integração: o que a 1Doc já tem — identificação, protocolo, serviço, atendimento e voz — precisa sustentar a primeira versão sozinho. Integração amplia o produto, não o habilita."},{"title":"Prefeitura que não sanitiza a base","text":"A base do cliente chega com duplicidade, endereço velho e contato inválido. Exibida em um produto novo, a sujeira parece nossa — e o produto ganha fama de impreciso por dado que nunca foi dele.","mit":"Procedência e frescor visíveis por informação, cobertura declarada em vez de total absoluto, e qualidade de base tratada no projeto de Contatos como pré-requisito explícito da implantação — não como surpresa no meio do caminho."},{"title":"Sucesso que virou expectativa","text":"Quanto mais a cidade usa a voz, maior a cobrança por execução — e a execução é da prefeitura, não nossa. O produto que deu visibilidade à demanda passa a ser cobrado pelo que não pode resolver.","mit":"Status honesto do começo ao fim, com prazo e responsável explícitos, e o que ficou fora da fila aparecendo com motivo. A plataforma mostra a decisão da prefeitura; não assume a autoria dela."}]},"descobrir":{"eyebrow":"O que precisamos descobrir","title":"As perguntas antes das telas","lead":"Este é um discovery, não um backlog. Cada pergunta abaixo bloqueia uma decisão de produto real — e várias delas só se respondem em campo. Hipótese aqui continua marcada como hipótese.","itens":[{"kind":"q","title":"O que o cliente faz com a informação?","text":"Se o sistema abrir e disser quantos cidadãos existem, quantos são idosos e quantos estão em débito — qual é a primeira ação? Sem uma ação concreta do outro lado, o dado não tem valor.","who":"entrevistas"},{"kind":"q","title":"Como um ERP mantém a base atualizada?","text":"Entender o mecanismo que faz um cadastro antigo continuar correto. É o que separa base viva de retrato envelhecido. Hipótese de trabalho: a transação. Confirmar em campo.","who":"investigação"},{"kind":"q","title":"Como se obtém dado a partir do documento?","text":"Serviços públicos federais recuperam nome e situação a partir do CPF. Entender que fontes e convênios permitem isso, e o que é acessível a um município.","who":"investigação"},{"kind":"q","title":"Como chega a informação de óbito?","text":"É o gatilho mais crítico: cadastro que deveria inativar, cobrança que deveria parar, benefício que deveria mudar. A origem é o registro civil; falta descobrir por que caminho ela chega ao município.","who":"investigação"},{"kind":"q","title":"Vínculo familiar auto-declarado sustenta decisão?","text":"Se o próprio usuário declara que é pai, mãe ou irmão, isso não sustenta concessão de benefício. Ou se busca fonte oficial, ou o dado é exibido explicitamente como informado e não verificado.","who":"produto"},{"kind":"q","title":"Quais consultas fazem sentido de verdade?","text":"Escola, unidade de saúde, carteira do idoso, benefícios — a lista precisa vir do cliente, não da nossa imaginação. O que ele consultaria se pudesse consultar qualquer coisa?","who":"entrevistas"},{"kind":"q","title":"Pessoa e empresa precisam de produtos diferentes?","text":"As naturezas são distintas. A pergunta aberta é se compartilham a mesma ficha ou se divergem em fluxo, dado e permissão.","who":"produto"},{"kind":"q","title":"A voz pública é bem-vinda ou é risco político?","text":"Solicitação pública com apoio de moradores é o maior diferencial ou o maior receio do cliente — não há terceira resposta. Ela define o peso do pilar.","who":"entrevistas"},{"kind":"q","title":"O que o cliente pagaria por isso?","text":"Quem aprova a compra, o que precisa estar provado, e que gasto atual isso substitui.","who":"entrevistas"}]},"entrevistas":{"eyebrow":"Validação","title":"Roteiro para dez clientes","lead":"É aqui que a ambição encontra a realidade do cliente. A regra que orienta o roteiro: não perguntar o que ele quer — ele responderá “um painel”. Perguntar o que ele fez, o que não conseguiu responder e qual decisão mudaria.","amostra":{"title":"Antes de começar: a amostra","text":"Dez clientes iguais valem uma entrevista. Variar por porte do município, por sistema de retaguarda utilizado e por papel — atendimento, tecnologia e secretaria. Incluir pelo menos dois céticos: quem resiste a sistema novo ensina mais do que quem aplaude."},"perguntas":[{"q":"Qual seu papel, e quantos atendimentos ao cidadão vocês fazem por dia?","probe":"Aquecimento e calibração de volume."},{"q":"Me conta a última vez que você precisou saber algo sobre um cidadão e não conseguiu.","probe":"Insistir em um caso real e recente. O que fez, quanto tempo levou, como terminou."},{"q":"Onde você busca essa informação hoje? Me mostra o caminho.","probe":"Quantos sistemas abre, se precisa pedir para alguém, quanto tempo leva."},{"q":"Hoje, quanto tempo leva um atendimento desses — e vocês medem isso?","probe":"É a linha de base. Sem o “antes” medido, nenhum ganho é comprovável depois. Se não medem, descobrir que registro existe: protocolo, fila, planilha, relatório mensal."},{"q":"Como você sabe se um endereço está atualizado?","probe":"Já enviou notificação para o lugar errado? O que aconteceu depois?"},{"q":"O que o prefeito ou o secretário te pergunta que você não consegue responder?","probe":"É onde mora a dor de gestão — e o argumento de compra."},{"q":"Já precisou alcançar um grupo específico de cidadãos? Como fez?","probe":"Todos os idosos, todos de um bairro, todos os pais. Procurar o processo manual que existe hoje."},{"q":"Como vocês descobrem que um cidadão faleceu?","probe":"O que acontece com o cadastro, com a cobrança, com o benefício. E nascimento, chega até vocês?"},{"q":"Pessoa e empresa têm necessidades diferentes de consulta?","probe":"Onde dói mais, e por quê."},{"q":"Como o cidadão reclama hoje, e como vocês priorizam zeladoria?","probe":"Depois: se as solicitações fossem públicas e outros moradores pudessem apoiar, isso ajudaria ou criaria problema? Escutar com atenção o medo político."},{"q":"Se o sistema abrisse amanhã e dissesse quantos cidadãos você tem, quantos são idosos e quantos estão em débito — qual a primeira coisa que você faria?","probe":"A pergunta mais importante do roteiro. Buscar uma ação, não um elogio. Sem ação, o dado não vale."},{"q":"Quem na prefeitura precisaria aprovar a compra disso, e o que teria que estar provado?","probe":"Isso substituiria algum gasto que já existe?"},{"q":"O que faria você não usar? O que o jurídico ou a controladoria diriam?","probe":"Procurar o risco percebido, não o técnico."},{"q":"O que o sistema de retaguarda te dá hoje que você não trocaria por nada? E o que você paga e sente que não recebe?","probe":"As duas juntas dão o mapa de onde atacar e onde não encostar."},{"q":"Com quem mais eu deveria falar?","probe":"Fechamento. Amplia a amostra pelos próprios clientes."}]},"ajustes":{"eyebrow":"O protótipo atual","title":"O que está fora de consonância","lead":"O que existe hoje em Cadastro é um painel de relatório, e a distância entre ele e o que está descrito acima é o próprio trabalho. Três correções valem antes de qualquer apresentação — as três atacam credibilidade.","cards":[{"sev":"erro","sevLabel":"Corrigir já","title":"Os números não fecham","text":"O total de cidadãos exibido contradiz as distribuições por faixa etária e por bairro, que somam mais de dez mil pessoas a mais. Em uma apresentação, alguém soma as barras.","tags":["credibilidade","M1"]},{"sev":"erro","sevLabel":"Corrigir já","title":"Dado sem dono","text":"Arrecadação e inadimplência aparecem como informação nossa, quando vêm do sistema de retaguarda. Cada indicador precisa de selo de origem e data de atualização.","tags":["procedência","M2"]},{"sev":"erro","sevLabel":"Corrigir já","title":"Falta o denominador","text":"Total de cidadãos sem a população estimada é número morto. Com o denominador, vira cobertura — e cobertura expõe o tamanho do que a prefeitura não alcança.","tags":["cobertura","M1"]},{"sev":"sai","sevLabel":"Sai do escopo","title":"Mesclagem, listas e histórico geral","text":"Pertencem ao projeto de Contatos. Mantê-los aqui duplica esforço e embaralha a fronteira entre os dois produtos.","tags":["escopo"]},{"sev":"sai","sevLabel":"Muda de natureza","title":"A seção de LGPD","text":"Hoje trata consentimento de cadastro. Em Civitas o problema é outro: consulta com finalidade declarada e auditoria de acesso. Mesma sigla, produto diferente.","tags":["privacidade","M3"]},{"sev":"falta","sevLabel":"Falta construir","title":"O pilar da voz","text":"Solicitação pública, apoio de moradores, curadoria, agrupamento de demandas e status até a conclusão. É a parte inimitável e não existe nada dela.","tags":["fórum","M16–M22"]},{"sev":"falta","sevLabel":"Falta construir","title":"Eventos de vida e campanhas","text":"Nascimento, maioridade, terceira idade e óbito como gatilho de serviço, e comunicação segmentada a partir deles.","tags":["proatividade","M11–M13"]},{"sev":"falta","sevLabel":"Falta construir","title":"Mapa e demanda por região","text":"Onde a cidade pede, com que intensidade e o que já foi atendido. É a visão que conversa com secretaria de obras e zeladoria.","tags":["operação","M22"]},{"sev":"falta","sevLabel":"Falta construir","title":"Catálogo de fontes de dados","text":"O que é da 1Doc, o que depende do sistema de retaguarda, o que é externo e o que ainda precisa ser investigado — visível no produto, não só na documentação.","tags":["procedência","M4"]}]},"sintese":{"eyebrow":"A síntese","title":"Em uma página","cols":[{"k":"O projeto","title":"Retrato vivo e canal de voz","text":"À prefeitura, um retrato completo e vivo de cada munícipe. Ao cidadão, um canal real de voz e serviço. À 1Doc, a camada de relação entre governo e sociedade."},{"k":"O reframe","title":"Relação, não consulta","text":"O sistema de retaguarda tem o dado; a 1Doc tem o cidadão logado. A camada de relação é o que não se copia."},{"k":"Os pilares","title":"Identidade, situação, voz","text":"Cada um sustenta o outro. A voz é a que mantém os outros dois vivos — e a que nenhum concorrente consegue montar."},{"k":"O caminho","title":"26 marcos, nada entregue","text":"Fundação de confiança primeiro; os três pilares em cima dela; integração com terceiros como fase futura."},{"k":"O risco","title":"Base que envelhece","text":"Sem motor de atualização contínua, repetimos em dois anos o problema que estamos tentando resolver agora."},{"k":"O próximo passo","title":"Dez entrevistas","text":"Descobrir o que o cliente faz com a informação, se a voz pública é diferencial ou receio, e o que ele pagaria."}],"closer":"Um painel responde quantos cidadãos existem. Uma plataforma de relação responde o que a prefeitura vai fazer a respeito — e devolve ao cidadão a certeza de que ser ouvido tem consequência."},"footer":{"title":"Time de UX · 1Doc","line1":"Civitas · documento vivo · discovery em andamento","line2":"Inácio · Amanda Aragão · Karina Soares · Cris Lima · Documento interno. Nenhum número nesta página vem de base de cliente."}}</script>
+
+<script>
+const AV=['#0058db','#FF6B4A','#5b4bc4','#1d9e75','#b8860b'];
+const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const esc=s=>String(s??'');
+const ed=p=>`data-e="${p}"`;
+let DATA=null;
+const gcls=n=>'grid'+(n===4?' g2':'');
+
+function render(d){
+  const H=[];
+
+  H.push(`<header class="hero"><div class="wrap">
+    <div class="tagline"><span class="dot"></span> <span ${ed('hero.tagline')}>${esc(d.hero.tagline)}</span></div>
+    <h1 ${ed('hero.title')}>${d.hero.title}</h1>
+    <p class="lead" ${ed('hero.lead')}>${esc(d.hero.lead)}</p>
+    <div class="team"><span class="team-k" ${ed('hero.teamLabel')}>${esc(d.hero.teamLabel)}</span>
+      ${d.hero.team.map((p,i)=>`<span class="person"><span class="av" style="background:${AV[i%AV.length]}">${ini(p)}</span><span ${ed('hero.team.'+i)}>${esc(p)}</span></span>`).join('')}
+    </div>
+    <div class="kpis">${d.hero.kpis.map((k,i)=>`<div class="kpi"><div class="kpi-v" ${ed('hero.kpis.'+i+'.value')}>${k.value}</div><div class="kpi-l" ${ed('hero.kpis.'+i+'.label')}>${esc(k.label)}</div></div>`).join('')}</div>
+  </div></header>`);
+
+  const pj=d.projeto;
+  H.push(`<section id="projeto" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('projeto.eyebrow')}>${esc(pj.eyebrow)}</div><h2 ${ed('projeto.title')}>${esc(pj.title)}</h2></div>
+    <p class="def" ${ed('projeto.definicao')}>${esc(pj.definicao)}</p>
+    <p class="lead" ${ed('projeto.lead')}>${esc(pj.lead)}</p>
+    <div class="sub"><div class="eyebrow" ${ed('projeto.mudaEyebrow')}>${esc(pj.mudaEyebrow)}</div><h3 ${ed('projeto.mudaTitle')}>${esc(pj.mudaTitle)}</h3></div>
+    <div class="${gcls(pj.muda.length)}">${pj.muda.map((m,i)=>`<div class="card">
+      <h3 ${ed('projeto.muda.'+i+'.quem')}>${esc(m.quem)}</h3>
+      <div class="dp">
+        <div class="de"><b>Sai de</b><span ${ed('projeto.muda.'+i+'.de')}>${esc(m.de)}</span></div>
+        <div class="para"><b>Chega a</b><span ${ed('projeto.muda.'+i+'.para')}>${esc(m.para)}</span></div>
+      </div>
+      <p ${ed('projeto.muda.'+i+'.text')}>${esc(m.text)}</p>
+    </div>`).join('')}</div>
+    <div class="amostra" style="margin-top:34px">
+      <h3 ${ed('projeto.ambicao.title')}>${esc(pj.ambicao.title)}</h3>
+      <p ${ed('projeto.ambicao.text')}>${esc(pj.ambicao.text)}</p>
+    </div>
+    <div class="sub"><div class="eyebrow coral" ${ed('projeto.porqueEyebrow')}>${esc(pj.porqueEyebrow)}</div><h3 ${ed('projeto.porqueTitle')}>${esc(pj.porqueTitle)}</h3></div>
+    <div class="syn">${pj.porque.map((c,i)=>`<div class="syn-c"><div class="syn-k" ${ed('projeto.porque.'+i+'.k')}>${esc(c.k)}</div><h3 ${ed('projeto.porque.'+i+'.title')}>${esc(c.title)}</h3><p ${ed('projeto.porque.'+i+'.text')}>${esc(c.text)}</p></div>`).join('')}</div>
+  </div></section>`);
+
+  H.push(`<section><div class="wrap"><div class="callout">
+    <div class="eyebrow" ${ed('callout.eyebrow')}>${esc(d.callout.eyebrow)}</div>
+    <h2 ${ed('callout.title')}>${esc(d.callout.title)}</h2>
+    ${d.callout.paragraphs.map((p,i)=>`<p ${ed('callout.paragraphs.'+i)}>${p}</p>`).join('')}
+  </div></div></section>`);
+
+  const op=d.oportunidade;
+  H.push(`<section id="oportunidade" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow coral" ${ed('oportunidade.eyebrow')}>${esc(op.eyebrow)}</div><h2 ${ed('oportunidade.title')}>${esc(op.title)}</h2></div>
+    <p class="lead" ${ed('oportunidade.lead')}>${esc(op.lead)}</p>
+    <div class="${gcls(op.cards.length)}">${op.cards.map((c,i)=>`<div class="card"><h3 ${ed('oportunidade.cards.'+i+'.title')}>${esc(c.title)}</h3><p ${ed('oportunidade.cards.'+i+'.text')}>${esc(c.text)}</p></div>`).join('')}</div>
+    <p class="note" ${ed('oportunidade.note')}>${esc(op.note)}</p>
+  </div></section>`);
+
+  const v=d.visao;
+  H.push(`<section id="visao"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('visao.eyebrow')}>${esc(v.eyebrow)}</div><h2 ${ed('visao.title')}>${esc(v.title)}</h2></div>
+    <p class="lead" ${ed('visao.lead')}>${esc(v.lead)}</p>
+    <div class="${gcls(v.cards.length)}">${v.cards.map((c,i)=>`<div class="card"><h3 ${ed('visao.cards.'+i+'.title')}>${esc(c.title)}</h3><p ${ed('visao.cards.'+i+'.text')}>${esc(c.text)}</p></div>`).join('')}</div>
+    <p class="note" ${ed('visao.note')}>${esc(v.note)}</p>
+  </div></section>`);
+
+  const ts=d.teses;
+  H.push(`<section id="teses" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('teses.eyebrow')}>${esc(ts.eyebrow)}</div><h2 ${ed('teses.title')}>${esc(ts.title)}</h2></div>
+    <p class="lead" ${ed('teses.lead')}>${esc(ts.lead)}</p>
+    ${ts.itens.map((t,i)=>`<div class="pilar">
+      <div class="pilar-n" ${ed('teses.itens.'+i+'.n')}>${esc(t.n)}</div>
+      <div><h3 ${ed('teses.itens.'+i+'.nome')}>${esc(t.nome)}</h3>
+      <p class="res" ${ed('teses.itens.'+i+'.texto')}>${esc(t.texto)}</p></div>
+    </div>`).join('')}
+    <p class="note" ${ed('teses.note')}>${esc(ts.note)}</p>
+  </div></section>`);
+
+  const pl=d.pilares;
+  H.push(`<section id="pilares"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('pilares.eyebrow')}>${esc(pl.eyebrow)}</div><h2 ${ed('pilares.title')}>${esc(pl.title)}</h2></div>
+    <p class="lead" ${ed('pilares.lead')}>${esc(pl.lead)}</p>
+    ${pl.itens.map((p,i)=>`<div class="pilar">
+      <div class="pilar-n" ${ed('pilares.itens.'+i+'.n')}>${esc(p.n)}</div>
+      <div><h3 ${ed('pilares.itens.'+i+'.nome')}>${esc(p.nome)}</h3>
+      <p class="res" ${ed('pilares.itens.'+i+'.resumo')}>${esc(p.resumo)}</p>
+      <ul>${p.bullets.map((b,j)=>`<li ${ed('pilares.itens.'+i+'.bullets.'+j)}>${esc(b)}</li>`).join('')}</ul></div>
+    </div>`).join('')}
+  </div></section>`);
+
+  const mk=d.marcos;
+  const STL={};(mk.legenda||[]).forEach(l=>STL[l.k]=l.label);
+  H.push(`<section id="marcos" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('marcos.eyebrow')}>${esc(mk.eyebrow)}</div><h2 ${ed('marcos.title')}>${esc(mk.title)}</h2></div>
+    <p class="lead" ${ed('marcos.lead')}>${esc(mk.lead)}</p>
+    <div class="leg">${mk.legenda.map((l,i)=>`<span class="st st-${l.k}" ${ed('marcos.legenda.'+i+'.label')}>${esc(l.label)}</span>`).join('')}</div>
+    ${mk.grupos.map((g,i)=>`<div class="mgrp">
+      <div class="mgrp-h">
+        <span class="mgrp-n" ${ed('marcos.grupos.'+i+'.nome')}>${esc(g.nome)}</span>
+        <span class="mgrp-c">${g.itens.length} ${g.itens.length===1?'marco':'marcos'}</span>
+      </div>
+      <p class="mgrp-r" ${ed('marcos.grupos.'+i+'.resumo')}>${esc(g.resumo)}</p>
+      <div class="ms">${g.itens.map((it,j)=>`<div class="m">
+        <div class="m-n" ${ed('marcos.grupos.'+i+'.itens.'+j+'.id')}>${esc(it.id)}</div>
+        <div class="m-b">
+          <strong ${ed('marcos.grupos.'+i+'.itens.'+j+'.title')}>${esc(it.title)}</strong>
+          <p ${ed('marcos.grupos.'+i+'.itens.'+j+'.text')}>${esc(it.text)}</p>
+        </div>
+        <span class="st st-${it.status}">${esc(STL[it.status]||it.status)}</span>
+      </div>`).join('')}</div>
+    </div>`).join('')}
+    <p class="note" ${ed('marcos.note')}>${esc(mk.note)}</p>
+  </div></section>`);
+
+  const rf=d.referencia;
+  H.push(`<section id="referencia"><div class="wrap">
+    <div class="chap"><div class="eyebrow coral" ${ed('referencia.eyebrow')}>${esc(rf.eyebrow)}</div><h2 ${ed('referencia.title')}>${esc(rf.title)}</h2></div>
+    <p class="lead" ${ed('referencia.lead')}>${esc(rf.lead)}</p>
+    <div class="dec">${rf.itens.map((it,i)=>`<div class="d">
+      <div class="d-i" ${ed('referencia.itens.'+i+'.k')}>${esc(it.k)}</div>
+      <div class="d-b">
+        <strong ${ed('referencia.itens.'+i+'.title')}>${esc(it.title)}</strong>
+        <p ${ed('referencia.itens.'+i+'.text')}>${esc(it.text)}</p>
+        ${it.exig?`<span class="exig"><b>Exigência</b><span ${ed('referencia.itens.'+i+'.exig')}>${esc(it.exig)}</span></span>`:''}
+      </div>
+    </div>`).join('')}</div>
+    <p class="note" ${ed('referencia.note')}>${esc(rf.note)}</p>
+  </div></section>`);
+
+  const pr=d.principios;
+  H.push(`<section id="principios" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('principios.eyebrow')}>${esc(pr.eyebrow)}</div><h2 ${ed('principios.title')}>${esc(pr.title)}</h2></div>
+    <p class="lead" ${ed('principios.lead')}>${esc(pr.lead)}</p>
+    <div class="dec">${pr.itens.map((it,i)=>`<div class="d">
+      <div class="d-i num">${String(i+1).padStart(2,'0')}</div>
+      <div class="d-b">
+        <strong ${ed('principios.itens.'+i+'.regra')}>${esc(it.regra)}</strong>
+        ${it.porque?`<p ${ed('principios.itens.'+i+'.porque')}>${esc(it.porque)}</p>`:''}
+      </div>
+    </div>`).join('')}</div>
+  </div></section>`);
+
+  const pe=d.personas;
+  H.push(`<section id="personas"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('personas.eyebrow')}>${esc(pe.eyebrow)}</div><h2 ${ed('personas.title')}>${esc(pe.title)}</h2></div>
+    <p class="lead" ${ed('personas.lead')}>${esc(pe.lead)}</p>
+    <table class="tbl"><thead><tr>${pe.head.map((h,i)=>`<th ${ed('personas.head.'+i)}>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${pe.rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td ${ed('personas.rows.'+i+'.'+j)}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <div class="amostra" style="margin-top:26px">
+      <h3 ${ed('personas.regra.title')}>${esc(pe.regra.title)}</h3>
+      <p ${ed('personas.regra.text')}>${esc(pe.regra.text)}</p>
+    </div>
+    <p class="note" ${ed('personas.note')}>${esc(pe.note)}</p>
+  </div></section>`);
+
+  const f=d.fontes;
+  H.push(`<section id="fontes" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('fontes.eyebrow')}>${esc(f.eyebrow)}</div><h2 ${ed('fontes.title')}>${esc(f.title)}</h2></div>
+    <p class="lead" ${ed('fontes.lead')}>${esc(f.lead)}</p>
+    <table class="tbl"><thead><tr>${f.head.map((h,i)=>`<th ${ed('fontes.head.'+i)}>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${f.rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td ${ed('fontes.rows.'+i+'.'+j)}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="note" ${ed('fontes.note')}>${esc(f.note)}</p>
+  </div></section>`);
+
+  const vv=d.vivo;
+  H.push(`<section id="vivo"><div class="wrap"><div class="spot">
+    <div class="eyebrow" ${ed('vivo.eyebrow')}>${esc(vv.eyebrow)}</div>
+    <h2 ${ed('vivo.title')}>${esc(vv.title)}</h2>
+    ${vv.paragraphs.map((p,i)=>`<p ${ed('vivo.paragraphs.'+i)}>${p}</p>`).join('')}
+  </div></div></section>`);
+
+  H.push(`<section id="riscos" class="alt"><div class="wrap">
+    <div class="eyebrow coral" ${ed('riscos.eyebrow')}>${esc(d.riscos.eyebrow)}</div>
+    <h2 ${ed('riscos.title')}>${esc(d.riscos.title)}</h2>
+    <p class="lead" ${ed('riscos.lead')}>${esc(d.riscos.lead)}</p>
+    <div class="${gcls(d.riscos.cards.length)}">${d.riscos.cards.map((c,i)=>`<div class="card">
+      <h3 ${ed('riscos.cards.'+i+'.title')}>${esc(c.title)}</h3>
+      <p ${ed('riscos.cards.'+i+'.text')}>${esc(c.text)}</p>
+      <p><strong>Mitigação:</strong> <span ${ed('riscos.cards.'+i+'.mit')}>${esc(c.mit)}</span></p>
+    </div>`).join('')}</div>
+  </div></section>`);
+
+  const de=d.descobrir;
+  H.push(`<section id="descobrir"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('descobrir.eyebrow')}>${esc(de.eyebrow)}</div><h2 ${ed('descobrir.title')}>${esc(de.title)}</h2></div>
+    <p class="lead" ${ed('descobrir.lead')}>${esc(de.lead)}</p>
+    <div class="dec">${de.itens.map((it,i)=>`<div class="d"><div class="d-i">?</div><div class="d-b">
+      <strong ${ed('descobrir.itens.'+i+'.title')}>${esc(it.title)}</strong>
+      <p ${ed('descobrir.itens.'+i+'.text')}>${esc(it.text)}</p>
+      ${it.who?`<span class="who" ${ed('descobrir.itens.'+i+'.who')}>${esc(it.who)}</span>`:''}
+    </div></div>`).join('')}</div>
+  </div></section>`);
+
+  const en=d.entrevistas;
+  H.push(`<section id="entrevistas" class="alt"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('entrevistas.eyebrow')}>${esc(en.eyebrow)}</div><h2 ${ed('entrevistas.title')}>${esc(en.title)}</h2></div>
+    <p class="lead" ${ed('entrevistas.lead')}>${esc(en.lead)}</p>
+    <div class="amostra"><h3 ${ed('entrevistas.amostra.title')}>${esc(en.amostra.title)}</h3><p ${ed('entrevistas.amostra.text')}>${esc(en.amostra.text)}</p></div>
+    <div class="qbox">${en.perguntas.map((p,i)=>`<div class="qrow">
+      <div class="qn">${String(i+1).padStart(2,'0')}</div>
+      <div class="qc"><strong ${ed('entrevistas.perguntas.'+i+'.q')}>${esc(p.q)}</strong><span ${ed('entrevistas.perguntas.'+i+'.probe')}>${esc(p.probe)}</span></div>
+    </div>`).join('')}</div>
+  </div></section>`);
+
+  const aj=d.ajustes;
+  H.push(`<section id="ajustes"><div class="wrap">
+    <div class="chap"><div class="eyebrow" ${ed('ajustes.eyebrow')}>${esc(aj.eyebrow)}</div><h2 ${ed('ajustes.title')}>${esc(aj.title)}</h2></div>
+    <p class="lead" ${ed('ajustes.lead')}>${esc(aj.lead)}</p>
+    <div class="${gcls(aj.cards.length)}">${aj.cards.map((c,i)=>`<div class="card">
+      <span class="pill p-${c.sev}" ${ed('ajustes.cards.'+i+'.sevLabel')}>${esc(c.sevLabel)}</span>
+      <h3 ${ed('ajustes.cards.'+i+'.title')}>${esc(c.title)}</h3>
+      <p ${ed('ajustes.cards.'+i+'.text')}>${esc(c.text)}</p>
+      <div class="tags">${(c.tags||[]).map((t,j)=>`<span class="tag" ${ed('ajustes.cards.'+i+'.tags.'+j)}>${esc(t)}</span>`).join('')}</div>
+    </div>`).join('')}</div>
+  </div></section>`);
+
+  H.push(`<section id="sintese" class="alt"><div class="wrap">
+    <div class="eyebrow" ${ed('sintese.eyebrow')}>${esc(d.sintese.eyebrow)}</div>
+    <h2 ${ed('sintese.title')}>${esc(d.sintese.title)}</h2>
+    <div class="syn wide">${d.sintese.cols.map((c,i)=>`<div class="syn-c"><div class="syn-k" ${ed('sintese.cols.'+i+'.k')}>${esc(c.k)}</div><h3 ${ed('sintese.cols.'+i+'.title')}>${esc(c.title)}</h3><p ${ed('sintese.cols.'+i+'.text')}>${esc(c.text)}</p></div>`).join('')}</div>
+    <p class="closer" ${ed('sintese.closer')}>${esc(d.sintese.closer)}</p>
+  </div></section>`);
+
+  H.push(`<footer><div class="wrap">
+    <strong ${ed('footer.title')}>${esc(d.footer.title)}</strong>
+    <p ${ed('footer.line1')}>${esc(d.footer.line1)}</p>
+    <p style="margin-top:14px;font-size:12px;color:#6b7391" ${ed('footer.line2')}>${esc(d.footer.line2)}</p>
+  </div></footer>`);
+
+  document.getElementById('app').innerHTML=H.join('');
+}
+
+function setByPath(o,path,val){
+  const ps=path.split(''+'.');let c=o;
+  for(let i=0;i<ps.length-1;i++){const k=/^\d+$/.test(ps[i])?Number(ps[i]):ps[i];c=c[k];}
+  const l=ps[ps.length-1];c[/^\d+$/.test(l)?Number(l):l]=val;
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);}
+function collect(){
+  const out=JSON.parse(JSON.stringify(DATA));
+  document.querySelectorAll('[data-e]').forEach(el=>{
+    const rich=/hero\.title|callout\.paragraphs|vivo\.paragraphs|hero\.kpis\.\d+\.value/.test(el.dataset.e);
+    setByPath(out,el.dataset.e,rich?el.innerHTML.trim():el.textContent.trim());
+  });
+  return out;
+}
+function enableEdit(){
+  document.body.classList.add('editing');
+  document.querySelectorAll('[data-e]').forEach(el=>{el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true');});
+  const b=document.createElement('div');b.className='editbar';
+  b.innerHTML=`<span><b>Modo de edição.</b> Clique em qualquer texto e escreva. Ao terminar, baixe o content.json e substitua no repositório.</span>
+    <button id="cp">Copiar JSON</button><button id="dl" class="g">Baixar content.json</button>`;
+  document.body.appendChild(b);
+  document.getElementById('dl').onclick=()=>{
+    const bl=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='content.json';a.click();
+    URL.revokeObjectURL(a.href);toast('content.json baixado');
+  };
+  document.getElementById('cp').onclick=async()=>{
+    try{await navigator.clipboard.writeText(JSON.stringify(collect(),null,2));toast('JSON copiado');}
+    catch(e){toast('Não foi possível copiar — use Baixar');}
+  };
+}
+
+// Cópia embutida do content.json — serve quando a página é aberta direto do disco
+// (file://), onde o fetch é bloqueado. Regenerar com: node sync-fallback.mjs
+function embedded(){
+  const el=document.getElementById('fallback-content');
+  if(!el)return null;
+  try{const d=JSON.parse(el.textContent);return d&&d.hero?d:null;}catch(e){return null;}
+}
+
+fetch('content.json?v='+Date.now())
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .catch(e=>{
+    const fb=embedded();
+    if(!fb)throw e;
+    console.warn('content.json não carregou ('+e.message+') — usando a cópia embutida no index.html.');
+    return fb;
+  })
+  .then(d=>{DATA=d;render(d);if(new URLSearchParams(location.search).has('edit'))enableEdit();})
+  .catch(e=>{document.getElementById('app').innerHTML=
+    `<section><div class="wrap"><h2>Não foi possível carregar o conteúdo</h2>
+    <p class="lead">O arquivo <code>content.json</code> não foi encontrado ao lado desta página (${e.message}),
+    e a cópia embutida também não pôde ser lida.
+    Use um servidor local: <code>python -m http.server 8000</code></p></div></section>`;});
+</script>
+</body>
+</html>
