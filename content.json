@@ -2,14 +2,14 @@
   "hero": {
     "tagline": "Civitas · 1Doc · discovery em andamento",
     "title": "Da consulta<br>à <em>relação</em>.",
-    "lead": "Civitas é a aposta da 1Doc para 2026: deixar de ser o lugar onde o documento tramita e passar a ser a camada de relação entre a prefeitura e o cidadão. A prefeitura passa a conhecer quem atende, priorizar com evidência e agir antes de ser cobrada. O cidadão passa a ser reconhecido, ouvido e atendido. É o maior salto de escopo que este produto já propôs.",
+    "lead": "Civitas é a aposta da 1Doc para 2026. A plataforma já é a vertical de processos digitais do município — é por ela que tudo tramita, e isso segue sendo o alicerce. Civitas acrescenta a camada que ainda não existe: a relação entre a prefeitura e o cidadão. A prefeitura passa a conhecer quem atende, priorizar com evidência e agir antes de ser cobrada. O cidadão passa a ser reconhecido, apoiado e acompanhado. É o maior salto de escopo que este produto já propôs.",
     "teamLabel": "Time envolvido",
     "team": ["Inácio", "Amanda Aragão", "Karina Soares", "Cris Lima"],
     "kpis": [
       { "value": "3", "label": "pilares — identidade, situação e voz" },
       { "value": "26", "label": "marcos mapeados, nenhum entregue" },
       { "value": "4", "label": "personas com necessidades distintas" },
-      { "value": "10", "label": "entrevistas de cliente planejadas" },
+      { "value": "9", "label": "perguntas em aberto no discovery" },
       { "value": "2026", "label": "ano-alvo da estratégia com o cidadão" }
     ]
   },
@@ -18,27 +18,27 @@
     "eyebrow": "O projeto",
     "title": "O que é o Civitas",
     "definicao": "Civitas é a plataforma que dá à prefeitura um retrato completo e vivo de cada munícipe — e ao cidadão um canal real de voz e serviço.",
-    "lead": "Antes de discutir pilares, riscos e roteiro de entrevista, o documento precisa dizer o que está sendo construído. Esta seção existe para que qualquer pessoa — de dentro ou de fora do time — entenda o projeto sem contexto prévio, e entenda também o tamanho dele.",
+    "lead": "Antes de discutir pilares, marcos e riscos, o documento precisa dizer o que está sendo construído. Esta seção existe para que qualquer pessoa — de dentro ou de fora do time — entenda o projeto sem contexto prévio, e entenda também o tamanho dele.",
     "mudaEyebrow": "O que muda",
     "mudaTitle": "Três mudanças, um só produto",
     "muda": [
       {
         "quem": "Para a prefeitura",
-        "de": "Sistemas desconectados e cadastro em que ninguém confia",
+        "de": "Sistemas desconectados e cadastros pouco confiáveis",
         "para": "Conhecer quem atende, priorizar com evidência e agir antes de ser cobrada",
-        "text": "O servidor deixa de reconstruir a vida do cidadão abrindo quatro sistemas e perguntando ao colega. Passa a ter um retrato com procedência e data — e a decidir a partir dele."
+        "text": "O processo já tramita na 1Doc; o que falta é o retrato da pessoa por trás dele. Hoje o servidor reconstrói essa história abrindo um sistema atrás do outro — cadastro imobiliário aqui, tributos ali — e perguntando ao colega. Passa a ter um retrato com procedência e data em cada informação, e a decidir a partir dele."
       },
       {
         "quem": "Para o cidadão",
-        "de": "Fila, telefone e a obrigação de descobrir sozinho a que tem direito",
-        "para": "Ser reconhecido, ouvido e atendido — com controle sobre os próprios dados",
-        "text": "O serviço passa a ir atrás do cidadão quando o evento de vida acontece. E a voz dele tem endereço, prazo e resposta: ele vê o que a prefeitura fez com o que ele pediu."
+        "de": "Protocola pela Central de Atendimento, mas fala sozinho",
+        "para": "Reconhecido, apoiado, acompanhado e dono dos próprios dados",
+        "text": "Abrir processo ele já abre: a Central de Atendimento existe exatamente para isso. O que muda é o que acontece em volta do pedido — a prefeitura sabe quem ele é e o que ele já pediu, outros moradores somam voz à mesma demanda, ele acompanha o andamento até a conclusão, e vê e controla quem acessou seus dados. O ganho não é passar a ter canal; é ser ouvido e apoiado."
       },
       {
         "quem": "Para a 1Doc",
-        "de": "Ferramenta de tramitação de documento",
-        "para": "A camada de relação entre governo e sociedade",
-        "text": "É o que sustenta a estratégia de 2026. Sem Civitas, a 1Doc segue vendendo eficiência de processo interno; com Civitas, vende a relação da prefeitura com a cidade — que é o que o gabinete compra e ninguém copia."
+        "de": "Vertical de processos digitais: é pela 1Doc que o município tramita",
+        "para": "A mesma espinha, com a camada de relação entre governo e sociedade em cima dela",
+        "text": "A 1Doc já faz gestão de processos e é por onde a prefeitura inteira tramita. Isso não é substituído — é o alicerce. Civitas acrescenta o que ainda não existe: a relação com o munícipe. É o que sustenta a estratégia de 2026, porque o que se vende passa a ser a relação, não a tramitação — e a relação é o que o gabinete compra e ninguém copia."
       }
     ],
     "ambicao": {
@@ -49,7 +49,7 @@
     "porqueTitle": "O tamanho do que está em jogo",
     "porque": [
       { "k": "Escopo", "title": "Quatro frentes que só funcionam juntas", "text": "Identidade, dados, integrações e participação. Cada uma daria um projeto próprio; separadas, nenhuma entrega a promessa." },
-      { "k": "Público", "title": "Todo munícipe, não só o servidor", "text": "O produto passa a ser usado por quem nunca escolheu usá-lo. É a mudança mais difícil de operar — e a que muda o patamar do produto." },
+      { "k": "Público", "title": "Todo munícipe, não só o servidor", "text": "O cidadão já usa a Central de Atendimento quando precisa protocolar. Com Civitas ele passa a ser reconhecido e procurado, não só atendido — e operar isso, com dado sensível e inclusão em jogo, é a mudança mais difícil deste projeto." },
       { "k": "Risco", "title": "Dado sensível de cidadão em escala", "text": "O que protege o projeto é procedência, finalidade declarada e auditoria de acesso. Promessa de cuidado não protege ninguém." },
       { "k": "Diferencial", "title": "O cidadão logado", "text": "Nenhum sistema de retaguarda tem o cidadão do outro lado. A 1Doc tem, todos os dias. É o único ativo desta disputa que não se compra." }
     ]
@@ -80,7 +80,7 @@
       },
       {
         "title": "A 1Doc é o ponto onde o cidadão se identifica",
-        "text": "O munícipe entra, se autentica e interage. É daí que vem dado fresco, é daí que vem voz, e é isso que transforma cadastro em relação. Esse ativo não se compra e não se replica por integração."
+        "text": "Na Central de Atendimento o munícipe entra, se autentica e interage — isso já acontece hoje. É daí que vem dado fresco, é daí que vem voz, e é isso que transforma cadastro em relação. Esse ativo não se compra e não se replica por integração."
       }
     ],
     "note": "O posicionamento é explícito e não muda: não vendemos substituição de ERP. Vendemos o que ele nunca devolveu. O cliente paga por um sistema que guarda os dados dele e não lhe dá serviço de volta — Civitas transforma aquilo em relação com o cidadão."
@@ -93,7 +93,7 @@
     "cards": [
       {
         "title": "Governo que age antes",
-        "text": "Hoje o cidadão precisa descobrir a que tem direito e ir buscar. A inversão: o evento de vida dispara o serviço. Nasceu uma criança — vaga em creche, vacinação. Completou 60 — carteira do idoso, isenções. Houve um óbito — suspende cobrança, ativa pensão. Isso é o que distingue governo digital de formulário digitalizado."
+        "text": "Momentos da vida do cidadão são os que mudam o que ele precisa da prefeitura — o nascimento de um filho, a maioridade, os 60 anos, um óbito na família. Hoje ele precisa descobrir sozinho a que tem direito e ir atrás; a inversão é o sistema reconhecer o momento e oferecer: “você agora tem direito a isso, quer solicitar?”. Isso é o que distingue governo digital de formulário digitalizado."
       },
       {
         "title": "A cidade com voz e prioridade",
@@ -119,12 +119,12 @@
       {
         "n": "01",
         "nome": "Governo que age antes de ser cobrado",
-        "texto": "Hoje o cidadão precisa descobrir a que tem direito e ir buscar. A inversão: o evento de vida dispara o serviço. Nasceu uma criança — creche e vacinação. Completou 60 anos — carteira do idoso e isenções. Houve um óbito — suspende cobrança, ativa pensão. É o que separa governo digital de formulário digitalizado, e é o padrão dos serviços públicos digitais mais reconhecidos do mundo."
+        "texto": "Momentos da vida do cidadão são os que mudam o que ele precisa da prefeitura: o nascimento de um filho, a maioridade, os 60 anos, um óbito na família. Hoje ele precisa descobrir sozinho a que tem direito e ir atrás. A inversão é o sistema reconhecer o momento e oferecer — “você agora tem direito a isso, quer solicitar?”. Nasceu uma criança: creche e vacinação. Completou 60 anos: carteira do idoso e isenções. Houve um óbito: suspende cobrança, ativa pensão. É o que separa governo digital de formulário digitalizado, e é o padrão dos serviços públicos digitais mais reconhecidos do mundo."
       },
       {
         "n": "02",
         "nome": "A voz com consequência",
-        "texto": "Canal de escuta é comum; o que é raro é o ciclo fechado. Uma demanda apoiada por milhares de moradores que sobe na fila, ganha data e volta com resposta oficial. Sem o fechamento, o canal destrói mais confiança do que a ausência dele: o cidadão que foi ouvido e não teve resposta não volta, e conta para os outros."
+        "texto": "A 1Doc já recebe a solicitação do cidadão; o raro é o ciclo fechado. Uma demanda apoiada por milhares de moradores que sobe na fila, ganha data e volta com resposta oficial. Sem o fechamento, o canal destrói mais confiança do que a ausência dele: o cidadão que foi ouvido e não teve resposta não volta, e conta para os outros."
       },
       {
         "n": "03",
@@ -167,7 +167,7 @@
         "resumo": "O que a prefeitura sabe sobre a vida dessa pessoa na cidade — com dono e data em cada dado.",
         "bullets": [
           "Ficha viva: protocolos, serviços, imóveis, veículos, empresas, endereços",
-          "Eventos de vida como gatilho: nascimento, maioridade, terceira idade, óbito",
+          "Momentos da vida como gatilho de serviço: nascimento, maioridade, 60 anos, óbito",
           "Segmentos operacionais: por bairro, faixa etária, situação fiscal, perfil de uso",
           "Cobertura da base contra a população estimada — quem a prefeitura não alcança",
           "Procedência obrigatória: de onde veio, quando foi atualizado, quem garante"
@@ -224,7 +224,7 @@
         "itens": [
           { "id": "M9", "title": "Ficha ampliada", "text": "Pessoas relacionadas, veículos, imóveis, empresas e endereços de estabelecimentos em um só lugar.", "status": "todo" },
           { "id": "M10", "title": "Consultas demográficas, familiares e patrimoniais", "text": "Cada consulta com origem declarada e estado de integração visível.", "status": "todo" },
-          { "id": "M11", "title": "Eventos de vida como gatilho de serviço", "text": "Nascimento, maioridade, terceira idade e óbito disparando serviço. Óbito nunca inativa sozinho.", "status": "todo" },
+          { "id": "M11", "title": "Momentos da vida como gatilho de serviço", "text": "Nascimento, maioridade, 60 anos e óbito reconhecidos pelo sistema, que oferece o serviço correspondente. Óbito nunca inativa sozinho.", "status": "todo" },
           { "id": "M12", "title": "Segmentos salvos e reutilizáveis", "text": "O recorte deixa de ser trabalho manual repetido a cada demanda.", "status": "todo" },
           { "id": "M13", "title": "Campanhas segmentadas", "text": "Mostrando quantos serão alcançados e quantos não têm contato válido — o alcance real, não o pretendido.", "status": "todo" },
           { "id": "M14", "title": "Integração com o ERP municipal", "text": "Situação fiscal e cadastro imobiliário trazidos com dono e data explícitos.", "status": "fut" },
@@ -362,7 +362,7 @@
       ["Situação fiscal, arrecadação, inadimplência", "ERP municipal", "Depende de integração"],
       ["Imóveis e cadastro imobiliário", "ERP municipal / cadastro técnico", "Depende de integração"],
       ["Veículos", "Órgão de trânsito", "A investigar"],
-      ["Nascimento, óbito, casamento", "Registro civil", "A investigar — é o gatilho dos eventos de vida"],
+      ["Nascimento, óbito, casamento", "Registro civil", "A investigar — é o gatilho dos momentos da vida"],
       ["População e perfil da cidade", "IBGE", "Público, agregado por setor censitário — denominador, nunca carga de pessoas"],
       ["Saúde e educação", "Sistemas setoriais", "A investigar — categoria sensível"]
     ],
@@ -459,45 +459,18 @@
     ]
   },
 
-  "entrevistas": {
-    "eyebrow": "Validação",
-    "title": "Roteiro para dez clientes",
-    "lead": "É aqui que a ambição encontra a realidade do cliente. A regra que orienta o roteiro: não perguntar o que ele quer — ele responderá “um painel”. Perguntar o que ele fez, o que não conseguiu responder e qual decisão mudaria.",
-    "amostra": {
-      "title": "Antes de começar: a amostra",
-      "text": "Dez clientes iguais valem uma entrevista. Variar por porte do município, por sistema de retaguarda utilizado e por papel — atendimento, tecnologia e secretaria. Incluir pelo menos dois céticos: quem resiste a sistema novo ensina mais do que quem aplaude."
-    },
-    "perguntas": [
-      { "q": "Qual seu papel, e quantos atendimentos ao cidadão vocês fazem por dia?", "probe": "Aquecimento e calibração de volume." },
-      { "q": "Me conta a última vez que você precisou saber algo sobre um cidadão e não conseguiu.", "probe": "Insistir em um caso real e recente. O que fez, quanto tempo levou, como terminou." },
-      { "q": "Onde você busca essa informação hoje? Me mostra o caminho.", "probe": "Quantos sistemas abre, se precisa pedir para alguém, quanto tempo leva." },
-      { "q": "Hoje, quanto tempo leva um atendimento desses — e vocês medem isso?", "probe": "É a linha de base. Sem o “antes” medido, nenhum ganho é comprovável depois. Se não medem, descobrir que registro existe: protocolo, fila, planilha, relatório mensal." },
-      { "q": "Como você sabe se um endereço está atualizado?", "probe": "Já enviou notificação para o lugar errado? O que aconteceu depois?" },
-      { "q": "O que o prefeito ou o secretário te pergunta que você não consegue responder?", "probe": "É onde mora a dor de gestão — e o argumento de compra." },
-      { "q": "Já precisou alcançar um grupo específico de cidadãos? Como fez?", "probe": "Todos os idosos, todos de um bairro, todos os pais. Procurar o processo manual que existe hoje." },
-      { "q": "Como vocês descobrem que um cidadão faleceu?", "probe": "O que acontece com o cadastro, com a cobrança, com o benefício. E nascimento, chega até vocês?" },
-      { "q": "Pessoa e empresa têm necessidades diferentes de consulta?", "probe": "Onde dói mais, e por quê." },
-      { "q": "Como o cidadão reclama hoje, e como vocês priorizam zeladoria?", "probe": "Depois: se as solicitações fossem públicas e outros moradores pudessem apoiar, isso ajudaria ou criaria problema? Escutar com atenção o medo político." },
-      { "q": "Se o sistema abrisse amanhã e dissesse quantos cidadãos você tem, quantos são idosos e quantos estão em débito — qual a primeira coisa que você faria?", "probe": "A pergunta mais importante do roteiro. Buscar uma ação, não um elogio. Sem ação, o dado não vale." },
-      { "q": "Quem na prefeitura precisaria aprovar a compra disso, e o que teria que estar provado?", "probe": "Isso substituiria algum gasto que já existe?" },
-      { "q": "O que faria você não usar? O que o jurídico ou a controladoria diriam?", "probe": "Procurar o risco percebido, não o técnico." },
-      { "q": "O que o sistema de retaguarda te dá hoje que você não trocaria por nada? E o que você paga e sente que não recebe?", "probe": "As duas juntas dão o mapa de onde atacar e onde não encostar." },
-      { "q": "Com quem mais eu deveria falar?", "probe": "Fechamento. Amplia a amostra pelos próprios clientes." }
-    ]
-  },
-
   "ajustes": {
     "eyebrow": "O protótipo atual",
     "title": "O que está fora de consonância",
-    "lead": "O que existe hoje em Cadastro é um painel de relatório, e a distância entre ele e o que está descrito acima é o próprio trabalho. Três correções valem antes de qualquer apresentação — as três atacam credibilidade.",
+    "lead": "O que existe hoje em Cadastro entrega um painel de relatório, e faz isso direito. A questão é que Civitas pede outra natureza de produto — e a distância entre as duas é o trabalho. Três correções valem antes de qualquer apresentação, e as três são de credibilidade.",
     "cards": [
       { "sev": "erro", "sevLabel": "Corrigir já", "title": "Os números não fecham", "text": "O total de cidadãos exibido contradiz as distribuições por faixa etária e por bairro, que somam mais de dez mil pessoas a mais. Em uma apresentação, alguém soma as barras.", "tags": ["credibilidade", "M1"] },
       { "sev": "erro", "sevLabel": "Corrigir já", "title": "Dado sem dono", "text": "Arrecadação e inadimplência aparecem como informação nossa, quando vêm do sistema de retaguarda. Cada indicador precisa de selo de origem e data de atualização.", "tags": ["procedência", "M2"] },
       { "sev": "erro", "sevLabel": "Corrigir já", "title": "Falta o denominador", "text": "Total de cidadãos sem a população estimada é número morto. Com o denominador, vira cobertura — e cobertura expõe o tamanho do que a prefeitura não alcança.", "tags": ["cobertura", "M1"] },
       { "sev": "sai", "sevLabel": "Sai do escopo", "title": "Mesclagem, listas e histórico geral", "text": "Pertencem ao projeto de Contatos. Mantê-los aqui duplica esforço e embaralha a fronteira entre os dois produtos.", "tags": ["escopo"] },
       { "sev": "sai", "sevLabel": "Muda de natureza", "title": "A seção de LGPD", "text": "Hoje trata consentimento de cadastro. Em Civitas o problema é outro: consulta com finalidade declarada e auditoria de acesso. Mesma sigla, produto diferente.", "tags": ["privacidade", "M3"] },
-      { "sev": "falta", "sevLabel": "Falta construir", "title": "O pilar da voz", "text": "Solicitação pública, apoio de moradores, curadoria, agrupamento de demandas e status até a conclusão. É a parte inimitável e não existe nada dela.", "tags": ["fórum", "M16–M22"] },
-      { "sev": "falta", "sevLabel": "Falta construir", "title": "Eventos de vida e campanhas", "text": "Nascimento, maioridade, terceira idade e óbito como gatilho de serviço, e comunicação segmentada a partir deles.", "tags": ["proatividade", "M11–M13"] },
+      { "sev": "falta", "sevLabel": "Falta construir", "title": "O caráter público da voz", "text": "A solicitação individual já chega pela Central de Atendimento. O que não existe é o que a torna pública: apoio de moradores, curadoria, agrupamento de demandas repetidas e status visível até a conclusão. É a parte inimitável do produto.", "tags": ["fórum", "M16–M22"] },
+      { "sev": "falta", "sevLabel": "Falta construir", "title": "Momentos da vida e campanhas", "text": "Nascimento, maioridade, 60 anos e óbito reconhecidos como gatilho de serviço, e comunicação segmentada a partir deles.", "tags": ["proatividade", "M11–M13"] },
       { "sev": "falta", "sevLabel": "Falta construir", "title": "Mapa e demanda por região", "text": "Onde a cidade pede, com que intensidade e o que já foi atendido. É a visão que conversa com secretaria de obras e zeladoria.", "tags": ["operação", "M22"] },
       { "sev": "falta", "sevLabel": "Falta construir", "title": "Catálogo de fontes de dados", "text": "O que é da 1Doc, o que depende do sistema de retaguarda, o que é externo e o que ainda precisa ser investigado — visível no produto, não só na documentação.", "tags": ["procedência", "M4"] }
     ]
@@ -512,7 +485,7 @@
       { "k": "Os pilares", "title": "Identidade, situação, voz", "text": "Cada um sustenta o outro. A voz é a que mantém os outros dois vivos — e a que nenhum concorrente consegue montar." },
       { "k": "O caminho", "title": "26 marcos, nada entregue", "text": "Fundação de confiança primeiro; os três pilares em cima dela; integração com terceiros como fase futura." },
       { "k": "O risco", "title": "Base que envelhece", "text": "Sem motor de atualização contínua, repetimos em dois anos o problema que estamos tentando resolver agora." },
-      { "k": "O próximo passo", "title": "Dez entrevistas", "text": "Descobrir o que o cliente faz com a informação, se a voz pública é diferencial ou receio, e o que ele pagaria." }
+      { "k": "O próximo passo", "title": "Fechar a fundação de confiança", "text": "M1 a M3 em desenvolvimento — número único, procedência e auditoria de acesso — e responder as perguntas em aberto antes de desenhar tela." }
     ],
     "closer": "Um painel responde quantos cidadãos existem. Uma plataforma de relação responde o que a prefeitura vai fazer a respeito — e devolve ao cidadão a certeza de que ser ouvido tem consequência."
   },

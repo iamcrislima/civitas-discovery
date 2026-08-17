@@ -1,8 +1,11 @@
 # Civitas · One-page
 
 Documento vivo do projeto **Civitas** do 1Doc: o que o projeto é, a oportunidade,
-a visão, os três pilares, os 26 marcos, as personas, a origem dos dados, os riscos,
-o que precisamos descobrir e o roteiro de entrevistas com clientes.
+a visão, as teses, os três pilares, os 26 marcos, a régua de projeto de referência,
+os princípios de produto, as personas, a origem dos dados, os riscos e o que
+precisamos descobrir.
+
+O roteiro de entrevistas com clientes **não** vive aqui — é trabalhado por fora.
 
 **Time:** Inácio · Amanda Aragão · Karina Soares · Cris Lima
 
@@ -21,9 +24,9 @@ arquivo no repositório (pelo GitHub, no navegador: abrir o arquivo → lápis �
 colar → commit). A Vercel republica em segundos.
 
 **No JSON direto:** abrir `content.json` no GitHub e editar. Estrutura legível —
-`projeto.muda[]`, `oportunidade.cards[]`, `visao.cards[]`, `pilares.itens[]`,
-`marcos.grupos[].itens[]`, `riscos.cards[]`, `entrevistas.perguntas[]`,
-`ajustes.cards[]`.
+`projeto.muda[]`, `oportunidade.cards[]`, `visao.cards[]`, `teses.itens[]`,
+`pilares.itens[]`, `marcos.grupos[].itens[]`, `referencia.itens[]`,
+`principios.itens[]`, `riscos.cards[]`, `descobrir.itens[]`, `ajustes.cards[]`.
 
 Severidade dos cards de ajuste aceita: `erro`, `sai`, `falta`.
 
@@ -77,5 +80,5 @@ link. Para restringir de fato, ligar **Vercel Authentication**.
 
 Nenhum número desta página vem de base de cliente. Os indicadores do topo são
 contagens do próprio trabalho de discovery (pilares, marcos mapeados, personas,
-entrevistas planejadas). Nenhum marco está entregue, e não há número de
-município, de usuário ou de receita no documento.
+perguntas em aberto). Nenhum marco está entregue, e não há número de município,
+de usuário ou de receita no documento.
